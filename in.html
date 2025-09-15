@@ -1,0 +1,233 @@
+<!--
+Simple Netflix-style static clone (HTML + CSS).
+How to use:
+1. Copy this file into `index.html`.
+2. Open it in your browser.
+
+This is intentionally pure HTML + CSS (no external libraries, no JS) and uses CSS for layout, hover effects, and responsive behavior.
+Replace the poster image URLs with your own images if desired.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Netflix Clone - HTML & CSS</title>
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --card-bg:#111;
+      --accent:#e50914; /* Netflix red */
+      --muted:#999;
+      --max-width:1200px;
+      --gap:16px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, #050505 0%, #0b0b0b 100%);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.35;
+    }
+
+    /* Container */
+    .site{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:24px;
+    }
+
+    /* Top navigation */
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:10px 0 18px;
+    }
+    .logo{
+      display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;letter-spacing:1px;
+    }
+    .logo .mark{
+      width:36px;height:12px;background:var(--accent);border-radius:2px;box-shadow:0 2px 6px rgba(229,9,20,.25);
+    }
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links a{color:#ddd;text-decoration:none;font-size:14px}
+
+    .nav-actions{display:flex;align-items:center;gap:12px}
+    .search{background:rgba(255,255,255,0.04);padding:8px 12px;border-radius:20px;font-size:14px;color:#ddd}
+    .avatar{width:36px;height:36px;background:linear-gradient(135deg,#444,#222);border-radius:6px}
+
+    /* Hero */
+    .hero{
+      position:relative;margin-top:12px;border-radius:8px;overflow:hidden;min-height:320px;display:flex;align-items:flex-end;
+      background-image:linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1558981403-c3f7a7f9f85f?auto=format&fit=crop&w=1400&q=80');
+      background-size:cover;background-position:center center;
+      padding:40px 36px;
+    }
+    .hero .meta{max-width:640px}
+    .title{font-size:44px;font-weight:800;margin:0 0 8px}
+    .sub{color:var(--muted);margin:0 0 16px}
+    .cta{display:flex;gap:12px}
+    .btn{background:var(--accent);border:none;padding:12px 18px;border-radius:6px;font-weight:700;cursor:pointer}
+    .btn.light{background:rgba(255,255,255,0.12);color:#fff}
+
+    /* Rows */
+    .row{margin-top:26px}
+    .row h3{margin:0 0 12px;font-size:20px}
+    .cards{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+    .cards::-webkit-scrollbar{height:8px}
+    .cards::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:4px}
+
+    .card{
+      min-width:170px;flex:0 0 170px;background:var(--card-bg);border-radius:6px;overflow:hidden;position:relative;cursor:pointer;transition:transform .25s ease, box-shadow .25s ease;
+    }
+    .card img{display:block;width:100%;height:250px;object-fit:cover}
+    .card .info{padding:10px;font-size:13px;color:#ddd}
+    .card:hover{transform:translateY(-8px);box-shadow:0 14px 30px rgba(0,0,0,0.6)}
+    .card::after{content:'';position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.6))}
+
+    /* Play overlay on hover (pure CSS) */
+    .play{
+      position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;transition:all .2s ease;pointer-events:none;
+    }
+    .card:hover .play{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+    .play .circle{width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center}
+    .play svg{width:22px;height:22px;fill:#fff}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .title{font-size:34px}
+      .hero{min-height:260px;padding:28px}
+      .card{min-width:140px;}
+      .card img{height:200px}
+    }
+    @media (max-width:600px){
+      .site{padding:16px}
+      .nav-links{display:none}
+      .hero{padding:20px}
+      .title{font-size:24px}
+      .cards{gap:10px}
+    }
+
+    /* Footer placeholder */
+    .footer{margin:40px 0 80px;color:var(--muted);font-size:13px;text-align:center}
+
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header class="nav">
+      <div class="logo"><div class="mark" aria-hidden></div><div>NETFLIX CLONE</div></div>
+      <nav class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">TV Shows</a>
+        <a href="#">Movies</a>
+        <a href="#">Latest</a>
+        <a href="#">My List</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="search">Search</div>
+        <div class="avatar" title="Profile"></div>
+      </div>
+    </header>
+
+    <section class="hero" role="banner">
+      <div class="meta">
+        <h1 class="title">Watch something incredible.</h1>
+        <p class="sub">Stream hundreds of titles — movies, series, and documentaries. This is a static HTML/CSS clone for learning purposes.</p>
+        <div class="cta">
+          <button class="btn">Play</button>
+          <button class="btn light">More Info</button>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- Row 1 -->
+      <section class="row">
+        <h3>Trending Now</h3>
+        <div class="cards">
+          <!-- Card 1 -->
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1505685296765-3a2736de412f?auto=format&fit=crop&w=800&q=60" alt="poster1">
+            <div class="play" aria-hidden>
+              <div class="circle">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+              </div>
+            </div>
+            <div class="info">Movie Title • 2024</div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1517604931442-7a6f40a994a1?auto=format&fit=crop&w=800&q=60" alt="poster2">
+            <div class="play" aria-hidden>
+              <div class="circle">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+              </div>
+            </div>
+            <div class="info">Action Thriller • HD</div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=60" alt="poster3">
+            <div class="play" aria-hidden>
+              <div class="circle">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+              </div>
+            </div>
+            <div class="info">Comedy Special</div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1517602302552-471fe67acf66?auto=format&fit=crop&w=800&q=60" alt="poster4">
+            <div class="play" aria-hidden>
+              <div class="circle">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+              </div>
+            </div>
+            <div class="info">Drama Series</div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1441742917377-57f78ee0e582?auto=format&fit=crop&w=800&q=60" alt="poster5">
+            <div class="play" aria-hidden>
+              <div class="circle">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+              </div>
+            </div>
+            <div class="info">Documentary</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Row 2 -->
+      <section class="row">
+        <h3>Because you watched Sci-Fi</h3>
+        <div class="cards">
+          <!-- reuse card component with different images -->
+          <div class="card"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=60" alt="s1"><div class="play"><div class="circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div></div><div class="info">Sci-Fi Epic</div></div>
+          <div class="card"><img src="https://images.unsplash.com/photo-1502136969935-8d8b9b1b1a2d?auto=format&fit=crop&w=800&q=60" alt="s2"><div class="play"><div class="circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div></div><div class="info">Space Adventure</div></div>
+          <div class="card"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=60" alt="s3"><div class="play"><div class="circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div></div><div class="info">Alien Mystery</div></div>
+          <div class="card"><img src="https://images.unsplash.com/photo-1434493789847-2f2d6b7f0f4b?auto=format&fit=crop&w=800&q=60" alt="s4"><div class="play"><div class="circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div></div><div class="info">Time Travel</div></div>
+        </div>
+      </section>
+
+      <!-- Add more rows as needed -->
+
+    </main>
+
+    <footer class="footer">This is a static clone built with HTML & CSS for practice. Replace images and text to customise it.</footer>
+  </div>
+</body>
+</html>
